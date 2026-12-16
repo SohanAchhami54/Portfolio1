@@ -17,11 +17,6 @@ export const stagger = (staggerChildren = 0.12, delayChildren = 0): Variants => 
   show: { transition: { staggerChildren, delayChildren } },
 });
 
-export const drawPath: Variants = {
-  hidden: { pathLength: 0, opacity: 0 },
-  show: { pathLength: 1, opacity: 1, transition: { duration: 1.4, ease: EASE } },
-};
-
 export const viewport = { once: true, amount: 0.3 };
 
 /**
