@@ -35,7 +35,7 @@ export default function HeroPortrait() {
         };
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
+    <div className="relative mx-auto aspect-square w-full max-w-56 sm:max-w-sm lg:max-w-md">
       <div aria-hidden="true" className="absolute inset-0 rounded-full bg-accent/10 blur-3xl" />
 
       <div className="absolute inset-[9%] overflow-hidden rounded-full border-2 border-accent/40 bg-surface">
@@ -58,9 +58,9 @@ export default function HeroPortrait() {
           >
             <motion.div
               {...spin(-SPIN_FULL_TURN)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg text-accent shadow-lg shadow-black/40 sm:h-12 sm:w-12"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-accent shadow-lg shadow-black/40 sm:h-11 sm:w-11 lg:h-12 lg:w-12"
             >
-              <Icon className="h-5 w-5" />
+              <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
             </motion.div>
           </div>
         ))}
