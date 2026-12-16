@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* One dark theme, matching the design: near-black surfaces and an orange accent. */
+@theme {
+  --color-bg: #0c0c0d;
+  --color-bg-soft: #111112;
+  --color-surface: #161617;
+  --color-fg: #f4f4f5;
+  --color-fg-muted: #a1a1aa;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-accent: #f97316;
+  --color-accent-2: #fb923c;
+  --color-accent-soft: rgba(249, 115, 22, 0.14);
+  /* Dark text on the orange: white would be about 2.8:1, this is above 7:1. */
+  --color-accent-fg: #140a00;
+  --color-danger: #ff8a8a;
+
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Tallest navbar height plus a small gap. Section anchors use it as their scroll-margin-top, and
+   the hero stays below it. Change it here only. */
+:root {
+  --nav-offset: 5.5rem;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-fg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg-muted);
+}
