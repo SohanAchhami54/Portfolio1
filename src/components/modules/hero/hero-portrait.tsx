@@ -1,9 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 
+import sohan from "@/assets/images/sohan.jpg";
 import { HERO } from "@/content/hero";
-import { SITE } from "@/content/site";
 import { STACK_ITEMS } from "@/content/tech-stack";
 
 const ORBIT_SECONDS = 36;
@@ -19,7 +20,7 @@ function ringPosition(index: number, count: number) {
 }
 
 /**
- * The hero visual: a dark disc with the initials, ringed by the tech stack icons. The ring turns
+ * The hero visual: a circular photo, ringed by the tech stack icons. The ring turns
  * slowly forever and each icon turns the other way, so the icons stay upright. Static under
  * reduced motion.
  */
@@ -34,24 +35,18 @@ export default function HeroPortrait() {
         };
 
   return (
-    <div
-      role="img"
-      aria-label={HERO.portraitLabel}
-      className="relative mx-auto aspect-square w-full max-w-md"
-    >
+    <div className="relative mx-auto aspect-square w-full max-w-md">
       <div aria-hidden="true" className="absolute inset-0 rounded-full bg-accent/10 blur-3xl" />
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-[9%] flex items-center justify-center rounded-full border border-border bg-surface"
-      >
-        <motion.span
-          animate={shouldReduceMotion ? undefined : { scale: [1, 1.04, 1] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="text-7xl font-black tracking-tight text-accent sm:text-8xl"
-        >
-          {SITE.initials}
-        </motion.span>
+      <div className="absolute inset-[9%] overflow-hidden rounded-full border-2 border-accent/40 bg-surface">
+        <Image
+          src={sohan}
+          alt={HERO.portraitAlt}
+          fill
+          priority
+          sizes="(min-width: 1024px) 400px, 80vw"
+          className="object-cover"
+        />
       </div>
 
       <motion.div aria-hidden="true" className="absolute inset-0" {...spin(SPIN_FULL_TURN)}>

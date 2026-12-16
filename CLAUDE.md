@@ -94,6 +94,7 @@ src/
     motion/            # variants.ts (shared motion variants and easing)
     styles/            # typography.ts and other class-string constants
   types/               # cross-cutting types only (content.ts). Component prop types live in the component file.
+  assets/images/       # statically imported images (next/image gets intrinsic sizes)
 public/                # files served by URL (add a résumé PDF here when there is one)
 ```
 

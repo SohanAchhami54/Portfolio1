@@ -8,7 +8,7 @@ export const HERO = {
   role: SITE.jobTitle,
   primaryCta: "Hire Me",
   secondaryCta: "View Projects",
-  portraitLabel: `${SITE.name}, shown as initials inside orbiting technology icons`,
+  portraitAlt: `${SITE.name} standing in front of a snow-capped mountain`,
   stats: [
     { value: PROJECTS.length, suffix: "+", label: "Projects" },
     { value: STACK_ITEMS.length, suffix: "", label: "Technologies" },
