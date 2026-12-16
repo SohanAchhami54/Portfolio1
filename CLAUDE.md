@@ -148,6 +148,7 @@ Keep this list current. When you add a primitive or shared component, add a line
 
 - `Section` (`shared/layout/section.tsx`): full-width `<section>` band with the site gutter, the scroll offset and the vertical padding. Props: `tone` `default | soft`, `compact`, plus `<section>` props (`id` makes it a nav anchor). Server-safe.
 - `SectionHeading` (`shared/section-heading.tsx`): centered eyebrow, `h2` and optional description, revealed on scroll.
+- `SectionLink` (`shared/section-link.tsx`): link to a page section by `SectionId` that scrolls there and keeps the URL clean. Use it for every in-page link; never write `href="#..."` by hand.
 - `Logo` (`shared/logo.tsx`): initials badge plus the name. Server-safe.
 - `SocialLinks` (`shared/social-links.tsx`): round icon links for `SOCIAL_LINKS`. Server-safe.
 - `VisualFrame` (`shared/visual-frame.tsx`): framed 200x150 SVG with an accessible `label`, for the animated project visuals.

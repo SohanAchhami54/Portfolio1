@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 
 import Logo from "@/components/shared/logo";
+import SectionLink from "@/components/shared/section-link";
 import { Button } from "@/components/ui/button";
 import { NAVBAR } from "@/content/navbar";
 import { SECTIONS } from "@/content/sections";
@@ -35,16 +36,16 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-[6%] py-4 sm:px-[8%] lg:px-8">
-        <a href="#top" aria-label={NAVBAR.logoLabel}>
+        <SectionLink to="top" aria-label={NAVBAR.logoLabel}>
           <Logo />
-        </a>
+        </SectionLink>
 
         <nav aria-label={NAVBAR.mainNavLabel} className="hidden lg:block">
           <ul className="flex items-center gap-9">
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
-                <a
-                  href={`#${id}`}
+                <SectionLink
+                  to={id}
                   aria-current={active === id ? "true" : undefined}
                   className={cn(
                     "text-sm font-bold transition-colors duration-300",
@@ -52,7 +53,7 @@ export default function Navbar() {
                   )}
                 >
                   {label}
-                </a>
+                </SectionLink>
               </li>
             ))}
           </ul>
@@ -60,7 +61,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <Button asChild size="sm" className="hidden lg:inline-flex">
-            <a href="#contact">{NAVBAR.cta}</a>
+            <SectionLink to="contact">{NAVBAR.cta}</SectionLink>
           </Button>
 
           <button
@@ -94,8 +95,8 @@ export default function Navbar() {
             <ul className="flex flex-col gap-1 px-[6%] pt-2 pb-6 sm:px-[8%]">
               {SECTIONS.map(({ id, label }) => (
                 <li key={id}>
-                  <a
-                    href={`#${id}`}
+                  <SectionLink
+                    to={id}
                     onClick={() => setIsMenuOpen(false)}
                     aria-current={active === id ? "true" : undefined}
                     className={cn(
@@ -104,14 +105,14 @@ export default function Navbar() {
                     )}
                   >
                     {label}
-                  </a>
+                  </SectionLink>
                 </li>
               ))}
               <li className="pt-3">
                 <Button asChild className="w-full">
-                  <a href="#contact" onClick={() => setIsMenuOpen(false)}>
+                  <SectionLink to="contact" onClick={() => setIsMenuOpen(false)}>
                     {NAVBAR.cta}
-                  </a>
+                  </SectionLink>
                 </Button>
               </li>
             </ul>

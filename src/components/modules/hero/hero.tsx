@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 
 import AnimatedCounter from "@/components/modules/hero/animated-counter";
 import HeroPortrait from "@/components/modules/hero/hero-portrait";
+import SectionLink from "@/components/shared/section-link";
 import SocialLinks from "@/components/shared/social-links";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -47,10 +48,10 @@ export default function Hero() {
 
           <motion.div variants={fadeUp} className="mb-10 flex flex-wrap gap-4">
             <Button asChild>
-              <a href="#contact">{HERO.primaryCta}</a>
+              <SectionLink to="contact">{HERO.primaryCta}</SectionLink>
             </Button>
             <Button asChild variant="outline">
-              <a href="#projects">{HERO.secondaryCta}</a>
+              <SectionLink to="projects">{HERO.secondaryCta}</SectionLink>
             </Button>
           </motion.div>
 
