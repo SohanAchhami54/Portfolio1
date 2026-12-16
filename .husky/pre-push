@@ -1,0 +1,2 @@
+# Lint, format check and production build. The push is blocked if any of them fails.
+npm run check
