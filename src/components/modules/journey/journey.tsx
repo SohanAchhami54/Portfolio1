@@ -9,9 +9,6 @@ import { fadeUp, revealOnScroll, stagger } from "@/lib/motion/variants";
 import { SECTION_DESCRIPTION, SECTION_TITLE } from "@/lib/styles/typography";
 import { cn } from "@/lib/utils/classnames";
 
-// Each step stands taller than the one before it, so the row reads as a staircase going up. Phones
-// stack the steps and ignore the heights. Full class names, so Tailwind can see them.
-const STEP_HEIGHTS = ["lg:min-h-64", "lg:min-h-72", "lg:min-h-80", "lg:min-h-96"];
 const PULSE_STEP_SECONDS = 1.6;
 
 export default function Journey() {
@@ -19,16 +16,16 @@ export default function Journey() {
   const lastIndex = JOURNEY.steps.length - 1;
 
   return (
-    <Section id="journey" tone="soft">
+    <Section id="journey" tone="soft" compact>
       <div className="mx-auto max-w-6xl">
         <motion.div
           {...revealOnScroll}
           variants={stagger(0.1)}
-          className="mb-12 grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-12"
+          className="mb-8 grid gap-3 lg:mb-10 lg:grid-cols-2 lg:items-end lg:gap-12"
         >
           <div>
             <motion.div variants={fadeUp}>
-              <Eyebrow className="mb-3">{JOURNEY.eyebrow}</Eyebrow>
+              <Eyebrow className="mb-2">{JOURNEY.eyebrow}</Eyebrow>
             </motion.div>
             <motion.h2 variants={fadeUp} className={SECTION_TITLE}>
               {JOURNEY.title}
@@ -45,8 +42,8 @@ export default function Journey() {
         <motion.ol
           {...revealOnScroll}
           viewport={{ once: true, amount: 0.15 }}
-          variants={stagger(0.15)}
-          className="grid gap-4 lg:grid-cols-4 lg:items-end"
+          variants={stagger(0.12)}
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4"
         >
           {JOURNEY.steps.map((step, index) => {
             const isGoal = index === lastIndex;
@@ -55,12 +52,11 @@ export default function Journey() {
                 key={step.title}
                 variants={fadeUp}
                 className={cn(
-                  "relative flex flex-col justify-between gap-8 overflow-hidden rounded-2xl border p-6",
+                  "relative flex flex-col gap-2 overflow-hidden rounded-xl border p-4",
                   isGoal ? "border-accent bg-accent text-accent-fg" : "border-border bg-surface",
-                  STEP_HEIGHTS[index],
                 )}
               >
-                {/* A soft highlight that walks up the steps, forever. */}
+                {/* A soft highlight that walks across the steps, forever. */}
                 {!isGoal && (
                   <motion.span
                     aria-hidden="true"
@@ -77,32 +73,30 @@ export default function Journey() {
                   />
                 )}
 
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "relative text-6xl leading-none font-black tracking-tighter",
-                    isGoal
-                      ? "text-accent-fg/30"
-                      : "text-transparent [-webkit-text-stroke:1px_var(--color-accent)]",
-                  )}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div className="relative">
-                  <Eyebrow
-                    tone={isGoal ? "muted" : "accent"}
-                    className={cn("mb-2", isGoal && "text-accent-fg/70")}
+                <div className="relative flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold",
+                      isGoal ? "bg-accent-fg text-accent" : "border border-accent text-accent",
+                    )}
                   >
+                    {index + 1}
+                  </span>
+                  <Eyebrow tone="muted" className={cn(isGoal && "text-accent-fg/70")}>
                     {step.stage}
                   </Eyebrow>
-                  <h3 className="mb-2 text-xl leading-snug font-black">{step.title}</h3>
-                  <p
-                    className={cn("text-sm leading-relaxed", isGoal ? "text-accent-fg/80" : "text-fg-muted")}
-                  >
-                    {step.detail}
-                  </p>
                 </div>
+
+                <h3 className="relative text-base leading-snug font-black">{step.title}</h3>
+                <p
+                  className={cn(
+                    "relative text-sm leading-relaxed",
+                    isGoal ? "text-accent-fg/80" : "text-fg-muted",
+                  )}
+                >
+                  {step.detail}
+                </p>
               </motion.li>
             );
           })}

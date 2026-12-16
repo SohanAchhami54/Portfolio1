@@ -9,26 +9,22 @@ export const JOURNEY = {
     {
       stage: "Foundation",
       title: "BSc CSIT",
-      detail:
-        "Studying Computer Science and Information Technology: the base for programming, databases and how software systems fit together.",
+      detail: "Computer Science and Information Technology: the base for programming, databases and systems.",
     },
     {
       stage: "Frontend",
-      title: "Interfaces with React and Next.js",
-      detail:
-        "Turning Figma designs into responsive, accessible pages with React, Next.js and TypeScript, with motion where it helps.",
+      title: "React and Next.js",
+      detail: "Figma designs turned into responsive, accessible pages with TypeScript.",
     },
     {
       stage: "Backend",
       title: "APIs and data",
-      detail:
-        "Building Express APIs with authentication, validation and background jobs, backed by MongoDB and PostgreSQL, and testing them in Postman.",
+      detail: "Express APIs with auth, validation and background jobs, on MongoDB and PostgreSQL.",
     },
     {
       stage: "Full stack",
-      title: "Whole products, end to end",
-      detail:
-        "Owning a feature from the screen to the database, and shipping software that people can rely on.",
+      title: "End to end",
+      detail: "Owning a feature from the screen to the database, and shipping it.",
     },
   ],
 } as const satisfies { eyebrow: string; title: string; description: string; steps: readonly JourneyStep[] };
