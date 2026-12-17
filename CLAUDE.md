@@ -151,7 +151,7 @@ Keep this list current. When you add a primitive or shared component, add a line
 - `SectionLink` (`shared/section-link.tsx`): link to a page section by `SectionId` that scrolls there and keeps the URL clean. Use it for every in-page link; never write `href="#..."` by hand.
 - `Logo` (`shared/logo.tsx`): initials badge plus the name. Server-safe.
 - `SocialLinks` (`shared/social-links.tsx`): round icon links for `SOCIAL_LINKS`. Server-safe.
-- `VisualFrame` (`shared/visual-frame.tsx`): framed 200x150 SVG with an accessible `label`, for the animated project visuals.
+- `VisualFrame` (`shared/visual-frame.tsx`): framed 200x150 SVG with an accessible `label`, for the animated project visuals. Mounts the drawing only while it is on screen, so its endless animations stop when scrolled away.
 - `revealOnScroll` (`lib/motion/variants.ts`, a constant, not a component): `<motion.h2 {...revealOnScroll} variants={fadeUp}>` plays the `hidden` to `show` variants once, when the element scrolls into view.
 
 ## Writing components
@@ -283,6 +283,7 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
 - Heading styles (`SECTION_TITLE`, `SECTION_DESCRIPTION`, `EYEBROW`) live in `src/lib/styles/typography.ts`. Headings take their size from there, never ad hoc.
 - `globals.css` has no custom classes. Prefer a `ui/` variant over a new global class.
 - Motion variants and easing come from `src/lib/motion/variants.ts`. Infinite animations must respect `useReducedMotion()`.
+- **Keep it smooth on older phones.** An endless `motion` animation of anything but opacity runs in JavaScript every frame: mount it only while it is on screen (as `VisualFrame` does), or use a CSS animation with `motion-safe:` (the hero orbit). Glows are radial gradients (`bg-radial-[ellipse_farthest-corner] from-accent/10 to-transparent to-70%`; plain `bg-radial` compiles to `radial-gradient(in oklab, ...)`, which Safari 15 drops), never large `blur-*` filters, and `backdrop-blur` stays at `md` or below.
 
 ## Tooling
 
@@ -292,5 +293,6 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
   - `@typescript-eslint/consistent-type-imports`, `consistent-type-assertions` (`as const` only), `no-non-null-assertion`
   - `import/order`: groups builtin → external → internal (`@/`) → sibling, a blank line between groups, alphabetized. An `import type` sits next to the other imports from the same module. `make lint-fix` sorts them.
   - `no-restricted-imports`: no `../`, plus the layer boundaries in the table above (ui, shared, each module, and lib/hooks/content/types). The per-module rule reads the folders under `components/modules/`, so a new module is covered automatically. Each layer block repeats the `../` ban, because a later block replaces an earlier one in flat config; keep that when you edit `eslint.config.mjs`.
+- **Browser targets:** `browserslist` in `package.json` is Next's default lowered to Safari and iOS 15, because iPhones up to the 7 can't update past iOS 15 (and every iOS browser uses that Safari engine). With Next's default (Safari 16.4), the client bundle ships syntax those phones can't parse, so the page never hydrates and the hero stays invisible. Don't remove it. Avoid CSS those phones lack where it matters, such as hand-written `color-mix()` in arbitrary values.
 - **Prettier** with `prettier-plugin-tailwindcss` (class sorting). Double quotes, semicolons, 2-space indent, `printWidth` 110. Don't hand-format; run `make format`.
 - **Commits and hooks**: husky + commitlint enforce the commit message rules, and a pre-push build. One logical change per commit. The owner makes the commits. See "Git workflow".

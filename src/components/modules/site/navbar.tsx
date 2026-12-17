@@ -31,7 +31,7 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
         isScrolled || isMenuOpen
-          ? "border-b border-border bg-bg/85 backdrop-blur-xl backdrop-saturate-150"
+          ? "border-b border-border bg-bg/90 backdrop-blur-md backdrop-saturate-150"
           : "bg-transparent",
       )}
     >
